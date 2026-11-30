@@ -164,7 +164,7 @@ public static class HTTP
         var raw = $"{options.Authentication}:{options.Username}:{options.Password}:{options.ClientCertificateSource}"
                   + $":{options.ClientCertificateFilePath}:{options.ClientCertificateInBase64}:{options.ClientCertificateKeyPhrase}"
                   + $":{options.CertificateThumbprint}:{options.LoadEntireChainForCertificate}:{options.ConnectionTimeoutSeconds}"
-                  + $":{options.FollowRedirects}:{options.AllowInvalidCertificate}:{options.AllowInvalidResponseContentTypeCharSet}"
+                  + $":{options.FollowRedirects}:{options.AllowInvalidCertificate}:{options.AllowInvalidResponseContentTypeCharSet}:{options.DecodeResponseAutomatically}"
                   + $":{options.ThrowExceptionOnErrorResponse}:{options.AutomaticCookieHandling}"
                   + $":{options.SslProtocolVersion}:{options.HttpProtocolVersion}"
                   + $":{options.UseProxy}:{options.ProxyUrl}:{options.ProxyUsername}:{options.ProxyPassword}";
