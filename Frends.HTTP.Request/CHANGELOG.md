@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.16.0] - 2026-11-30
+
+### Added
+
+- Added `DecodeResponseAutomatically` option (default `true`). Compressed responses (`Content-Encoding`: gzip, deflate, br) are now decompressed automatically, fixing garbled response bodies. The task now sends an `Accept-Encoding` header, and `Content-Encoding` and `Content-Length` are no longer present in the result headers for decompressed responses. Set the option to `false` to restore the previous behavior.
+
 ## [1.15.0] - 2026-11-06
 
 ### Added
