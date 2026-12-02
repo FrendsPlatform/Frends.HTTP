@@ -155,6 +155,14 @@ public class Options
     public bool AllowInvalidResponseContentTypeCharSet { get; set; }
 
     /// <summary>
+    /// Automatically decompress the response body when the server sends it compressed (gzip, deflate or brotli).
+    /// If disabled, a compressed response body is returned as raw, undecoded data.
+    /// </summary>
+    /// <example>false</example>
+    [DefaultValue(false)]
+    public bool DecodeResponseAutomatically { get; set; }
+
+    /// <summary>
     /// Throw exception if return code of request is not successfull
     /// </summary>
     /// <example>true</example>

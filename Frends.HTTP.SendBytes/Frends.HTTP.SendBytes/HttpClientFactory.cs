@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http;
 using Frends.HTTP.SendBytes.Definitions;
 
@@ -16,6 +17,7 @@ internal class HttpClientFactory : IHttpClientFactory
     public HttpClient CreateClient(Options options)
     {
         var handler = new HttpClientHandler();
+        if (options.DecodeResponseAutomatically) handler.AutomaticDecompression = DecompressionMethods.All;
         handler.SetHandlerSettingsBasedOnOptions(options);
         return new HttpClient(handler);
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -53,7 +53,8 @@ public static class HTTP
 
         try
         {
-            if (string.IsNullOrEmpty(input.Url)) throw new ArgumentNullException(nameof(input), "Url can not be empty.");
+            if (string.IsNullOrEmpty(input.Url))
+                throw new ArgumentNullException(nameof(input), "Url can not be empty.");
 
             httpClient = GetHttpClientForOptions(options);
             var concatHeader = (input.Headers ?? []).Cast<IHeader>().Concat(input.SecretHeaders ?? []).ToArray();
@@ -75,7 +76,8 @@ public static class HTTP
             switch (input.ResultMethod)
             {
                 case ReturnFormat.String:
-                    var hbody = await responseMessage.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                    var hbody = await responseMessage.Content.ReadAsStringAsync(cancellationToken)
+                        .ConfigureAwait(false);
                     var hstatusCode = (int)responseMessage.StatusCode;
                     var hheaders =
                         GetResponseHeaderDictionary(responseMessage.Headers, responseMessage.Content.Headers);
@@ -169,18 +171,12 @@ public static class HTTP
                 case Authentication.Basic:
                     authHeader.Value =
                         $"Basic {Convert.ToBase64String(Encoding.ASCII.GetBytes($"{options.Username}:{options.Password}"))}";
-                    headers = headers.Concat(new[]
-                    {
-                        authHeader,
-                    }).ToArray();
+                    headers = headers.Concat(new[] { authHeader, }).ToArray();
 
                     break;
                 case Authentication.OAuth:
                     authHeader.Value = $"Bearer {options.Token}";
-                    headers = headers.Concat(new[]
-                    {
-                        authHeader,
-                    }).ToArray();
+                    headers = headers.Concat(new[] { authHeader, }).ToArray();
 
                     break;
             }
@@ -192,10 +188,7 @@ public static class HTTP
 
     private static HttpContent GetContent(Input input, IDictionary<string, string> headers)
     {
-        var methodsWithBody = new[]
-        {
-            Method.POST, Method.PUT, Method.PATCH, Method.DELETE,
-        };
+        var methodsWithBody = new[] { Method.POST, Method.PUT, Method.PATCH, Method.DELETE, };
 
         if (!methodsWithBody.Contains(input.Method))
         {
@@ -248,6 +241,8 @@ public static class HTTP
         }
 
         var httpClientHandler = new HttpClientHandler();
+        if (options.DecodeResponseAutomatically) httpClientHandler.AutomaticDecompression = DecompressionMethods.All;
+
         X509Certificate2[] certificates = Array.Empty<X509Certificate2>();
         httpClientHandler.SetHandlerSettingsBasedOnOptions(options, ref certificates);
         var httpClient = new HttpClient(httpClientHandler);
@@ -265,7 +260,7 @@ public static class HTTP
         var raw = $"{options.Authentication}:{options.Username}:{options.Password}:{options.ClientCertificateSource}"
                   + $":{options.ClientCertificateFilePath}:{options.ClientCertificateInBase64}:{options.ClientCertificateKeyPhrase}"
                   + $":{options.CertificateThumbprint}:{options.LoadEntireChainForCertificate}:{options.ConnectionTimeoutSeconds}"
-                  + $":{options.FollowRedirects}:{options.AllowInvalidCertificate}:{options.AllowInvalidResponseContentTypeCharSet}"
+                  + $":{options.FollowRedirects}:{options.AllowInvalidCertificate}:{options.AllowInvalidResponseContentTypeCharSet}:{options.DecodeResponseAutomatically}"
                   + $":{options.ThrowExceptionOnErrorResponse}:{options.AutomaticCookieHandling}"
                   + $":{options.SslProtocolVersion}:{options.HttpProtocolVersion}"
                   + $":{options.UseProxy}:{options.ProxyUrl}:{options.ProxyUsername}:{options.ProxyPassword}";

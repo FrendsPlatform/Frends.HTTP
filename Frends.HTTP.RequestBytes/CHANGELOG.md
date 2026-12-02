@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.2.0] - 2026-11-30
+### Added
+- Added `DecodeResponseAutomatically` option (default `false`, preserving the previous behavior). When enabled, compressed responses (`Content-Encoding`: gzip, deflate, br) are decompressed automatically, fixing garbled response bodies. In that case the task also sends an `Accept-Encoding` header, and `Content-Encoding` and `Content-Length` are no longer present in the result headers for decompressed responses.
+
 ## [2.1.0] - 2026-11-06
 ### Added
 - Added `SecretHeaders` to the Input tab so header values can be treated as secrets in the Frends UI.
